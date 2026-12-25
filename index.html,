@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presets Fennec</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2fb;--card:#fff;--txt:#101a33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1020;--card:#161e36;--txt:#eef2ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1020;--card:#161e36;--txt:#eef2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:20px;display:grid;gap:14px}
+.card{background:var(--card);border:3px solid #1e78ff;border-radius:16px;overflow:hidden;text-align:center}
+.img{aspect-ratio:960/556;display:grid;place-items:center}
+img{width:100%;height:100%;object-fit:contain}
+#nom{font-size:1.6rem;font-weight:800;padding:12px;border-top:4px solid #ff8a1e;overflow-wrap:anywhere}
+input,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #889;background:var(--card);color:var(--txt)}
+button{background:#1e78ff;color:#fff;border:0;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Presets Fennec</h1>
+<div class="card">
+<div class="img" id="zone"><img alt="Fennec rose et orange" src="fennec.jpg"></div>
+<div id="nom">Ton nom</div>
+</div>
+<label>Ton nom (lettres sans accents, chiffres, tirets)<input id="saisie" maxlength="24"></label>
+<button id="copier">Copier le lien</button>
+<p id="info" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const propre=t=>t.replace(/[^A-Za-z0-9-]/g,'');
+function afficher(n){$('nom').textContent=n||'Ton nom'}
+function lire(){const n=propre(location.hash.slice(1));$('saisie').value=n;afficher(n)}
+addEventListener('hashchange',lire);lire();
+$('saisie').oninput=e=>{const n=e.target.value=propre(e.target.value);afficher(n);try{history.replaceState(null,'','#'+n)}catch(x){}};
+$('copier').onclick=async()=>{const lien=location.href.split('#')[0]+'#'+$('saisie').value;try{await navigator.clipboard.writeText(lien);$('info').textContent='Lien copié.'}catch(x){$('info').textContent='Copie le lien avec le bouton Partager de la page.'}};
+</script>
+</body>
+</html>
